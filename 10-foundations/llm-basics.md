@@ -116,7 +116,7 @@
 * Instead of asking for an awnser. Ask to walk through its reasoning step-by-step.
 * For complex tasks. Not for direct/simple tasks.
 
-### LLM conversations
+## LLM conversations
 * **Single turn** focuses on the current prompt. Straight forward tasks.
 * **Multi turn** Each new prompt is understood in the context of everything that happened before it.
 * LLMs does not have any memory of the past interactions. Each interaction is a single turn. LLMs are stateless.
@@ -243,7 +243,7 @@ Customer feedback: [feedback text here]
 3. Your app runs the function.
 4. The results are sent back to the LLM.
 
-## Evolution of Al Integration
+## Evolution of AI Integration
 * 1st Gen: Simple text completion
 * 2nd Gen: Structured outputs
 * 3rd Gen: Tool calling
