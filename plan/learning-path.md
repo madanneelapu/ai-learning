@@ -19,3 +19,6 @@
 | **17** | **AI Governance**                 | **EMR AI Governance Exercise** — Define what models/data can be used, which actions require human approval, what needs auditing and how model/prompt changes should be controlled.                                                  | Responsible AI, model governance, data governance, privacy, AI risk, auditability, compliance, human oversight                     |
 | **18** | **Python & Model Engineering**    | **Explore Models with Python** — Use Jupyter, Hugging Face and Python to load and experiment with open models. Compare this lower-level approach with the Ollama/Spring AI experience from #4.                                      | Python for AI, Jupyter, Hugging Face, PyTorch basics, model weights, inference, GPU/VRAM basics                                    |
 | **19** | **Model Customization**           | **Fine-Tuning Experiment** — Take a small model and dataset and perform a controlled LoRA/fine-tuning experiment. Evaluate the original and customized model using the same test dataset.                                           | Fine-tuning, LoRA, PEFT, quantization, training, model evaluation, inference optimization                                          |
+
+
+LLM infrastructure?
