@@ -69,6 +69,9 @@ then produces embeddings that capture meaning.
 * "doctor" vs "car" ≈ 0.1 (not related)
 
 * **Euclidian distance:** TBD
+	* Measures physical distance between points.
+* **Dot product:** TBD
+	* Measures how strongly two vectors align. 
 * Similar tokens live together in a N-dimensional space.
 * They form clusters of words.
 * The next word is picked form a cluster.
