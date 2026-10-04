@@ -1,4 +1,4 @@
-# RAG (Retrieval-Augmented Generation) — Quick Notes
+# RAG (Retrieval-Augmented Generation)
 
 ## 1. What is RAG?
 RAG combines **information retrieval and LLM generation**. It retrieves relevant information from external documents and provides it to an LLM to generate context-aware answers.
