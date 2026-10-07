@@ -92,6 +92,32 @@ then produces embeddings that capture meaning.
 
 ![attention-google-example.png](../static/attention-google-example.png)
 
+
+### Attention, QKV & KV Cache
+
+Example:
+
+> **“The cat sat on the mat because it was tired.”**
+
+When processing **“it”**:
+
+- **Q (Query)** → `"it"` asks: *What does this refer to?*
+- **K (Key)** → `"cat"` says: *I’m an animal/subject.* `"mat"` says: *I’m an object.*
+- **Q × K** → `"cat"` gets a higher relevance score than `"mat"`.
+- **V (Value)** → information from `"cat"` is used to understand `"it"`.
+
+```text
+Q(it)
+  ├── K(cat) → HIGH → use V(cat)
+  └── K(mat) → LOW
+```
+
+**KV Cache:** During generation, the model stores the **K and V of previous tokens** and reuses them instead of recalculating them for every new token.
+
+**Q + K → where to look**  
+**V → what information to use**  
+**KV Cache → reuse previous K & V**
+
 # Transformers Architecture:
 
 * Solve "whats the next token?" problem.
