@@ -105,3 +105,99 @@ Intelligence is becoming cheaper to purchase, but applications are consuming mor
 - Small -- Cost and latency over capability
 - Open-weight -- Privacy over easy deployment and sometimes capability 
 
+# Provider's Philosophy
+- OpenAI: Ecosystem. Build more reasons for users to stay.
+- Anthropic: Constitutional AI. Saftey first. Very good at tasks; where stakes are high.
+- Google: TPU's, Worlds largest dataset, Billions of users.
+
+# What is the model actually doing?
+-  LLM's cannot truly reason. They output next token based on previous tokens.
+-  LLM cannot backtrack. If the token is wrong; then the consequtive tokes also get effected.
+-  So LLM's are given ability to generate tokens just for themselves so that they can backtrack and correct. These tokens are not for users; its like LLM's scratch pad.
+-  A hidden chain of thinking: Plan; verify, reconsider, iterate -- then answer.
+- Input tokens -> Thinking tokens -> Output tokens
+- The training for thinking tokens is very different from training for output tokens.
+- Open AI does not show the thinking tokens; Anthorpic does.
+- You pay for the tokens you cannot inspect. Transperancy issue.
+
+  > An idea in works: Take a smaller model; for easy problems make it think less and answer fast. But for complex problems make it think longer and then answer. Instead of spending time on training to make it more capable; make it think more to make it more capable. Inference-Time compute scales capability.
+
+
+# How are models trained to reason?
+- Two different objectives/targets:
+  - Standard training: most likely next token?
+  - Reasoning training: Token that reaches a correct answer?
+- Reinforce the correct chain of thinking.
+- Reinforced Learning: Rewards the right answer and penalize the wrong answer.
+- Models figured out the strategies on its own:
+  - Self verification
+  - Breaking into sub-problems
+  - Trying alternatives when stalled
+  - Catching its own errors
+- For example: DeepSeek was not thaught how to reason; only incentivised the right answers.
+
+
+# Configure the thinking 
+- At runtime in production; control how much thinking you want the model to do.
+- Its per query.
+- Examples:
+  - GPT-5.x: none, low, medium, high, xhigh.
+  - Anthropic: low, medium, high, xhigh, max.
+- 'Medium' effort is the usual choice.
+- Reasoning tax: Model may perform worse; if we configure it to think a lot even for as simple task. Overthinking reduces quality.
+- When not to reason:
+  - Simple factual lookups
+  - High-throughput, low-latency apps
+  - Patterns already in training data
+
+- Reasoning is not a substitute for decomposing complex problems. We have to do that. Not LLM. If there are A,B,C problems; we have to decide which model to invoke for which problem. Don't offload it to LLM and ask it to think for 5mins.
+- Build a good pipeline to make this decisions and then apply reasoning surgically; where it is needed.
+
+- Spend compute where it adds value.
+
+# Benchmarks
+### What benchmarks do?
+
+  | WHAT IT ASKS | HEADLINE BENCHMARKS |
+  |---|---|
+  | Does it know things? | MMLU, MMLU-Pro |
+  | Can it write code? | HumanEval, SWE-bench Verified, Terminal-Bench |
+  | Can it reason like an expert? | GPQA Diamond |
+  | Can it solve difficult math problems? | MATH, AIME |
+  | Do people prefer its answers? | LMSYS Chatbot Arena |
+  | Can it retrieve information from long contexts? | Needle-in-a-Haystack, RULER |
+  | Can it plan and use tools effectively? | BFCL, τ-bench |
+  | Can it follow precise instructions? | IFEval |
+  | Does it tell the truth? | SimpleQA, TruthfulQA |
+  | Can it complete real professional work? | GDPval |
+  | Can it work reliably in my application? | Task-specific end-to-end evaluations |
+  | Can it understand images and visual information? | MMMU, MathVista |
+  | Can it understand multiple languages? | MGSM, FLORES-200 |
+  | Can it resist harmful requests and attacks? | HarmBench, JailbreakBench |
+  | Can it retrieve relevant documents? | MTEB, BEIR |
+  | Can it generate grounded answers from documents? | RAGAS, ARES |
+  | Can it process long documents accurately? | LongBench, RULER |
+  | How fast does it respond? | Time to First Token (TTFT), tokens/second |
+  | How efficiently does it use resources? | Cost per task, VRAM/RAM usage, throughput |
+  | Does it produce valid structured output? | JSON/schema validity, structured-output task accuracy |
+
+
+### Be a critic
+- Only score. No date, no methodology
+- 2 or 3 points difference is just noise.
+- Quitely exclude some benchmarks.
+- Older than 6 months
+- Comparision must be within same teir
+- Shots? Temperature? Who ran it?
+- Benchmarks are used only for filtering; not selecting the model.
+- Shortlist based on bench marks; but evaluate with your data and your use-case.
+
+### Why benchmarks lie?
+- Contamination: Models already know the questions.
+- Goodhart's Law: When a measure becomes a target; it ceases to be a good measure. 
+  - Eg: models are optimized for a particular benchmark; rather than actual usecase. 
+  - Analogy: Teaching a student to ace the exam; rather than solve real problems.
+- Saturation: Most models are at the same level.
+- Cherry-Picking: Tested against 15; but published only 6.
+- Missing dimensions: Benchmarks measure only selected capabilities and may overlook reliability, cost, latency, safety, and performance in real-world workflows.
+
