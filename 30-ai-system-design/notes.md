@@ -201,3 +201,97 @@ Intelligence is becoming cheaper to purchase, but applications are consuming mor
 - Cherry-Picking: Tested against 15; but published only 6.
 - Missing dimensions: Benchmarks measure only selected capabilities and may overlook reliability, cost, latency, safety, and performance in real-world workflows.
 
+  > Hallucination-Accuracy Paradox: Model speaks 34% more confidently when its wrong.
+
+  > Benchmarks scores are like lab tests. Not realtime test.
+
+### What can we do?
+- Benchmarks mostly do not measure what a production system actually needs.
+- Someone else decides whats good and reports out.
+- Self evalutation: your criteria, your data, your interpretation.
+- Take real inputs from your domain.
+
+# Eval
+- Eval has 2 things
+  1. Representative inputs from your real workload.
+  2. A way to score the outputs.
+- Evals have to be well chosen. 20 or 200 or a few hundred.
+- Take failure cases too.
+- 3 families of Scorers:
+  - Programmatic check: JSON parse, code compile and tests pass, domain numbers match etc.
+  - Human Ratings: Humans review the LLM output. But this does not scale.
+  - LLM as judge: Ask another model to rate the actual model's responses. Use a Rubric - The criteria used to judge the quality of a response.
+- **Bias**
+  - Verbosity bias: LLM thinks verbose response is more quality. Mitigate: add rules to Rubric.
+  - Position bias: LLM thinks the first models answer is good. Mitigate: Flip the order.
+  - Self-preference Bias: Bias towards Judge's own family model's style of outputs.Mitigate: Judge from a different family
+- **The Golden Set:**
+  - Private, trusted, ground truth collection of examples.
+  - Keeps evolving.
+  - Real inputs from your workload.
+  - Pull from logs
+  - Pick the failure paths
+  - Write the Rubric First; before even the first run happens.
+  
+### Eval tools
+
+| TOOL | WHAT IT GIVES YOU |
+| :--- | :--- |
+| Inspect (UK AISI) | Datasets, scorers, viewer -- free |
+| OpenAI Evals | Registry-based, reproducible |
+| Braintrust | 80M round at 800M, early 2026 |
+| LangSmith, Phoenix | Logging, scoring, regression UI |
+| Promptfoo | Red-teaming -- acquired by OpenAI |
+
+### Eval Gate
+- what if a cheaper model released? 
+- what if a more capable model released?
+- What if provider silently updates model?
+- Models drift; so always run through the Eval Gate. Deploy only if it passes.
+- Eval gate is like a regression test. We have to set thresholds for pass/fail.
+- Don't look at just aggregate results; also see the per-category brakedown.
+- Cost, latency
+- Eval is a permanant gate.
+
+  > Use Model's full dated snapshot number. Not just the alias. For example, Claude Opus 4.8 is an alias. Its not SemVer.
+
+### Safe Model Upgrade
+- Gate every model chnage on a regression eval.
+- Pin to dated snapshots.
+- Passing offline earns a canary rollout.
+
+# Model Router
+- A Large reasoning model with set to lowest reasoning effort is still 25x costly; latency problems etc.
+- Every user request must be triaged; before it reaches any model.
+- A separate Lightweight classifier model can be used for triaging.
+- If classifier is in doubt; then route up; send it to the frontier model.
+- RouteLLM, Martian
+
+### Routing strategies
+- You need high volume of requests. For low volume router may not add much value.
+- Imperfect router --> wrong classification.
+- Based on Query complexity, Task type/category, User tier/subscription/plan.
+- Confidence-Based cascading: Small model returns answer with a confidence score. If the score is low; then re-send request to frontier model.
+- A Mediocre router still valuable.
+
+Ask these questions in interview:
+
+| WHAT YOU ALREADY HAVE? | START WITH |
+| :--- | :--- |
+| Well-defined query categories | Task type classification |
+| No clear categories | Confidence-based cascading |
+| User tiers in the business model | User tier routing |
+
+### Failure mode
+- What if smaller model gave confident wrong answer?
+- Layer-1: Be conservative with forntier model. when in doubt; route up.
+- Layer-2: Check the output from small model.
+- Layer-3: Quality monitoring: Take a sample of requests that went to small model. Send them to frontier model and compare the responses. If the responses differ largely then may be we need to tweak the router. 
+
+
+### When not to use router
+- Low volume of requests
+- Router routes 95% of your queries to frontier anyway. Eg: Legal analysis, scientific reasoning, multi-step code.
+- Early-Stage products: not enough query distribution yet.
+- When operational maturity for multi-model system is an overhead.
+
