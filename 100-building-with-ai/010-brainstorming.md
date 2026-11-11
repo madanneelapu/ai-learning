@@ -1,6 +1,7 @@
 
 - Use AI as a thinking partner, not an answering machine. Validate the idea first, then write the PRD.
 - Make AI a skeptical co-founder, not a cheerleader.
+- AI always praises you; steer it to question you.
 - Use skills from https://github.com/mattpocock/skills
   - grill-me is a skill that interviews you and helps you to get more clarity.
 
